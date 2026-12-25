@@ -11,6 +11,8 @@
   <link rel="preload" as="image" href="/brand/start.jpg" />
   <link rel="icon" href="/brand/park-street-icon.svg" />
   <link rel="stylesheet" href="/src/style.css" />
+  <script>if (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 && self === top && !/[?&]flat/.test(location.search)) document.documentElement.classList.add('outer');</script>
+  <style>.outer body > * { display: none !important; }</style>
 </head>
 <body>
   <div id="app"></div>
@@ -91,6 +93,6 @@
   <div id="stick" class="hidden"><i></i></div>
   <section id="trouble" class="hidden" role="alert"><div><h2>One moment</h2><p id="troubletext"></p><button id="again">Start again</button></div></section>
   <p id="fps" class="hidden"></p>
-  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/start.ts"></script>
 </body>
 </html>

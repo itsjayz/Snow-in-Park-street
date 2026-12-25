@@ -370,7 +370,9 @@ function openDress() {
   mirror = true;
   dress.open();
 }
-renderer.domElement.addEventListener('pointermove', (e) => { if (mirror && e.buttons) spin += e.movementX * 0.011; });
+let lastX = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => (lastX = e.clientX));
+renderer.domElement.addEventListener('pointermove', (e) => { if (mirror && e.buttons) spin += (e.clientX - lastX) * 0.011; lastX = e.clientX; });
 function reflect(dt: number) {
   const me = walker.person;
   me.yaw = front + spin;

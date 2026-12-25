@@ -9,8 +9,9 @@ document.body.classList.toggle('touch', touch);
 export function goWide() {
   if (!touch) return;
   // Android can do it for the player, and hide the address bar as well; an iPhone can only be asked
-  const lock = () => (screen.orientation as unknown as { lock?: (o: string) => Promise<void> }).lock?.('landscape');
-  void document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(lock).catch(() => {});
+  const page = self === top ? document : top!.document; // the game may sit in a turned frame of the same page
+  const lock = () => (page.defaultView!.screen.orientation as unknown as { lock?: (o: string) => Promise<void> }).lock?.('landscape');
+  void page.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(lock).catch(() => {});
   $('rotate').classList.remove('hidden'); // seen only while the screen is upright
 }
 $('upright').addEventListener('click', () => $('rotate').remove());

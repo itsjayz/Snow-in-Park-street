@@ -10,7 +10,7 @@ await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Pro
 const wait = (ms) => page.waitForTimeout(ms);
 const shot = (n) => page.screenshot({ path: `shots/ph-${k}-${n}.png` });
 const at = (x, z, yaw) => page.evaluate((a) => { walker.pos.set(a[0], 0.18, a[1]); Object.assign(walker, { yaw: a[2], pitch: 0.1, zoom: 5 }); }, [x, z, yaw]);
-await page.goto('http://localhost:5173/?debug', { waitUntil: 'commit' });
+await page.goto('http://localhost:5173/?debug&flat', { waitUntil: 'commit' });
 await page.waitForSelector('#begin'); await wait(900); await shot('loading');
 await page.waitForSelector('#begin:not([disabled])', { timeout: 60000 }); await shot('title');
 await page.tap('#begin'); await wait(900);

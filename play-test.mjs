@@ -17,7 +17,7 @@ const until = (f, a, t = 15000) => page.waitForFunction(f, a, { timeout: t }).th
 const at = (x, z, yaw, pitch = 0.1, zoom = 5) => page.evaluate((a) => { walker.pos.set(a[0], 0.18, a[1]); Object.assign(walker, { yaw: a[2], pitch: a[3], zoom: a[4] }); }, [x, z, yaw, pitch, zoom]);
 const tap = (k) => page.keyboard.press(k);
 const prompt = () => page.evaluate(() => document.getElementById('prompt').textContent.trim());
-await page.goto(`http://localhost:${port}/?debug${part === 'phone' ? '' : '&play'}`);
+await page.goto(`http://localhost:${port}/?debug${part === 'phone' ? '&flat' : '&play'}`);
 
 if (part === 'phone') {
   await page.waitForSelector('#begin:not([disabled])', { timeout: 60000 });
