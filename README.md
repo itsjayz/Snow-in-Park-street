@@ -1,5 +1,7 @@
 # Snow in Park Street
 
+**[Play it](https://itsjayz.github.io/Snow-in-Park-street/)**
+
 It has never snowed on Park Street, Kolkata. In this small browser game, one Christmas night, it does.
 
 Walk a shortened Park Street from the metro to St Xavier's, under the festival lights, among taxis, queues outside the restaurants and people out for the evening. Choose who you are and what you wear, then:
@@ -36,7 +38,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` puts the finished game in `dist`.
+`npm run build` puts the finished game in `dist`. `bash publish.sh` puts what is on `main` online.
 
 ## Made with
 
