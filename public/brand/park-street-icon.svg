@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><title>Taxi beneath the Park Street lights</title><rect width="128" height="128" rx="25" fill="#16233C"/>
+<path d="M8 20Q63 54 120 20" fill="none" stroke="#FFF6E5" stroke-width="2.5"/>
+<path d="M63 32l3 9 9 3-9 3-3 10-3-10-9-3 9-3z" fill="#FFC451"/>
+<g fill="#E65A55"><circle cx="25" cy="30" r="3"/><circle cx="103" cy="30" r="3"/></g>
+<path d="M15 88q1-7 11-9l10-2 10-14q3-4 9-4h22q5 0 9 5l9 12 10 3q8 2 8 10v8H15z" fill="#FFC451"/>
+<path d="M42 77l9-12h10v12zm24 0V65h10l10 12z" fill="#16233C"/>
+<path d="M18 85h90" stroke="#16233C" stroke-width="3"/>
+<g fill="#16233C" stroke="#FFC451" stroke-width="3"><circle cx="35" cy="96" r="9"/><circle cx="93" cy="96" r="9"/></g>
+<g fill="#FFF6E5"><circle cx="35" cy="96" r="3"/><circle cx="93" cy="96" r="3"/></g></svg>

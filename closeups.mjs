@@ -1,0 +1,27 @@
+// Close-ups of the couple in the real lighting -> shots/close-*.png
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+const server = await createServer({ server: { port: 5195 }, logLevel: 'error' });
+await server.listen();
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+page.on('pageerror', (e) => console.log('[error]', e.message));
+await page.goto('http://localhost:5195/?debug&play');
+await page.waitForSelector('body[data-ready]', { timeout: 40000 });
+await page.addStyleTag({ content: '#hud,#prompt{display:none!important}' });
+const run = (c, n) => page.evaluate(([c, n]) => { walker.pos.set(50, 0.18, 8); const ok = new Function('return ' + c); for (let i = 0; i < 40000 && !ok(); i++) couple.update(1 / 60, null); for (let i = 0; i < n; i++) couple.update(1 / 60, null); }, [c, n]);
+const spy = async (name, f) => { await page.evaluate(f); await page.waitForTimeout(350); await page.screenshot({ path: `shots/close-${name}.png` }); };
+await run("couple.mode==='stroll' && couple.centre.x<108 && couple.centre.x>104 && couple.centre.z<-9.2", 0);
+await spy('walk', () => { const c = couple.centre; window.spy = [[c.x - 3.6, 1.45, c.z + 1.3], [c.x, 1.15, c.z - 0.1]]; });
+await run("couple.mode==='pause' && couple.atTree", 150);
+await spy('pause', () => { window.spy = [[36.2, 1.5, -20.0], [37, 1.25, -16.6]]; });
+await spy('faces', () => { window.spy = [[36.6, 1.6, -18.5], [37, 1.5, -16.6]]; });
+await spy('hands', () => { window.spy = [[37, 1.05, -17.6], [37, 0.92, -16.6]]; });
+await page.evaluate(() => { walker.pos.set(37.3, 0.18, -14.6); window.spy = null; });
+await page.waitForTimeout(200); await page.keyboard.press('KeyE');
+await page.evaluate(() => walker.pos.set(37, 0.18, -18));
+await page.waitForFunction(() => couple.settled, null, { timeout: 9000 }); await page.waitForTimeout(1300);
+await spy('photo', () => { window.spy = [[36.2, 1.6, -15.9], [37.3, 1.45, -13.75]]; });
+await page.keyboard.press('KeyE'); await page.waitForTimeout(1200);
+await page.screenshot({ path: 'shots/close-finder.png' });
+await browser.close(); await server.close();

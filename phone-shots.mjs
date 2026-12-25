@@ -1,0 +1,31 @@
+// node phone-shots.mjs wide|tall : every phone screen, to shots/ph-<w|t>-*.png (needs npm run dev)
+import { chromium } from 'playwright-core';
+const wide = process.argv[2] !== 'tall';
+const k = wide ? 'w' : 't';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const page = await (await browser.newContext({ viewport: wide ? { width: 756, height: 297 } : { width: 360, height: 680 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Promise.reject(new Error('no')); });
+const wait = (ms) => page.waitForTimeout(ms);
+const shot = (n) => page.screenshot({ path: `shots/ph-${k}-${n}.png` });
+const at = (x, z, yaw) => page.evaluate((a) => { walker.pos.set(a[0], 0.18, a[1]); Object.assign(walker, { yaw: a[2], pitch: 0.1, zoom: 5 }); }, [x, z, yaw]);
+await page.goto('http://localhost:5173/?debug', { waitUntil: 'commit' });
+await page.waitForSelector('#begin'); await wait(900); await shot('loading');
+await page.waitForSelector('#begin:not([disabled])', { timeout: 60000 }); await shot('title');
+await page.tap('#begin'); await wait(900);
+if (!wide) { await shot('rotate'); await page.tap('#upright'); }
+await wait(600); await shot('dress');
+await page.tap('#ready'); await wait(1500);
+const box = await page.evaluate(() => [...document.querySelectorAll('#tools button')].map((b) => { const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }));
+console.log(k, 'buttons', box.join(' | '));
+await at(160, 0, 1.57); await wait(900); await shot('walk');
+await page.evaluate(() => { document.getElementById('room').classList.remove('hidden'); document.getElementById('nudge').classList.remove('hidden'); Object.defineProperty(play, 'free', { get: () => true, configurable: true }); }); await shot('nudge'); await page.evaluate(() => { delete play.free; document.getElementById('nudge').classList.add('hidden'); });
+await at(60, -42.3, 0); await wait(700); await shot('stage'); await page.tap('#prompt [data-key=KeyE]'); await wait(2500); await shot('sing');
+await page.tap('#prompt [data-key=KeyP]'); await wait(1800); await shot('card'); await page.tap('#keep'); await wait(500); await page.tap('#prompt [data-key=KeyQ]'); await wait(1300);
+await at(37, -17.5, 0); await wait(600); await page.tap('#prompt [data-key=KeyT]'); await wait(1600); await shot('tree'); await page.tap('#trim [data-key=KeyQ]'); await wait(1200);
+await at(31, -31.5, 0.4); await wait(400); await page.tap('#tools [data-key=KeyF]'); await wait(900); await shot('ball'); await page.tap('#prompt [data-key=KeyF]'); await wait(700);
+await page.tap('#tools [data-key=KeyB]'); await wait(300); for (let i = 0; i < 3; i++) { await page.tap('#prompt [data-key=KeyE]'); await wait(2700); } await wait(900); await shot('snowman'); await page.tap('#done'); await wait(1300);
+await page.tap('#tools [data-key=KeyX]'); await wait(2600); await shot('angel'); await page.tap('#prompt [data-key=KeyQ]'); await wait(1600);
+await page.tap('#tools [data-key=KeyM]'); await wait(500); await shot('map');
+console.log(k, 'errors', errors); await browser.close();

@@ -1,0 +1,26 @@
+// Records a real walk down the busy street as timed frames: node crowd-clip.mjs <empty folder>, then ffmpeg -f concat -i <folder>/list.txt
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+import { writeFileSync } from 'node:fs';
+const dir = process.argv[2];
+const server = await createServer({ server: { port: 5190 }, logLevel: 'error' });
+await server.listen();
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+await page.goto('http://localhost:5190/?debug&play');
+await page.waitForSelector('body[data-ready]', { timeout: 40000 });
+await page.evaluate(() => { walker.pos.set(212, 0.1, 0.4); walker.yaw = Math.PI / 2; walker.pitch = 0.1; });
+await page.waitForTimeout(1200);
+const cdp = await page.context().newCDPSession(page);
+const frames = [];
+cdp.on('Page.screencastFrame', (f) => { frames.push([f.metadata.timestamp, f.data]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 1280, maxHeight: 720 });
+await page.keyboard.down('KeyW'); await page.waitForTimeout(16000); await page.keyboard.up('KeyW');
+await cdp.send('Page.stopScreencast');
+let list = '';
+const keep = frames.filter((f, i, a) => { if (i && f[0] - keep0 < 1 / 32) return false; keep0 = f[0]; return true; });
+var keep0;
+keep.forEach(([t, d], i) => { writeFileSync(`${dir}/${i}.jpg`, Buffer.from(d, 'base64')); list += `file '${i}.jpg'\nduration ${((keep[i + 1]?.[0] ?? t + 0.033) - t).toFixed(4)}\n`; });
+writeFileSync(`${dir}/list.txt`, list);
+console.log(`${keep.length} frames over ${(keep.at(-1)[0] - keep[0][0]).toFixed(1)} s`);
+await browser.close(); await server.close();

@@ -1,0 +1,15 @@
+node_modules
+dist
+shots
+*.log
+__pycache__
+
+# working notes and heavy source files, kept on the creator's computer
+PROGRESS.md
+character-kit
+blender/*.blend
+blender/taxi-original
+*.blend1
+
+# "Last Christmas" is under copyright; without this file the choir sings its own song
+public/audio/sing-along.mp3
